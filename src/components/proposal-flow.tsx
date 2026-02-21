@@ -177,16 +177,20 @@ export function ProposalFlow() {
               <div className="envelope-flap flex items-center justify-center">
                  {!envelopeOpen && <span className="text-4xl absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-full">💋</span>}
               </div>
-              <div className="envelope-pocket"></div>
-              <div className="letter text-right shadow-2xl border-t-8 border-accent transition-all duration-1000">
+              <div className="envelope-pocket">
+                 <div className="absolute top-1/4 left-10 text-2xl">💋</div>
+                 <div className="absolute bottom-1/4 right-10 text-3xl">💋</div>
+                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 text-xl opacity-60">💋💋</div>
+              </div>
+              <div className="letter text-right shadow-2xl border-t-8 border-accent transition-all duration-1000 bg-[#fdfcf0] border-x border-b border-gray-200">
                 <div className="relative p-6 space-y-6">
                   <span className="absolute -top-6 -right-4 text-4xl">🌹</span>
                   <div className="text-xs md:text-sm font-body text-gray-800 leading-loose font-bold italic space-y-6">
-                    <p className="text-lg text-accent border-b-2 border-accent/20 pb-2">إلى جمانة، نبض قلبي ونور عيوني...</p>
+                    <p className="text-lg text-accent border-b-2 border-accent/20 pb-2">إلى جمانة، نبض قلبي ونور عيوني... 💌</p>
                     
-                    <p>جمانة، يا أغلى ما أملك في هذا الكون الواسع. لا توجد كلمات في قواميس الحب تصف ما أشعر به تجاهكِ. منذ اللحظة الأولى التي دخلتِ فيها حياتي، تحول كل شيء إلى ألوان زاهية وضحكات لا تنتهي. أنتِ لستِ مجرد حبيبة، أنتِ الأمان الذي كنت أبحث عنه، والسند الذي لا يميل أبداً.</p>
+                    <p>جمانة، يا أغلى ما أملك في هذا الكون الواسع. لا توجد كلمات في قواميس الحب تصف ما أشعر به تجاهكِ. منذ اللحظة الأولى التي دخلتِ فيها حياتي، تحول كل شيء إلى ألوان زاهية وضحكات لا تنتهي. أنتِ لستِ مجرد حبيبة، أنتِ الأمان الذي كنت أبحث عنه، والسند الذي لا يميل أبداً. ✨💖</p>
                     
-                    <p>أتخيل مستقبلنا معاً، بيتاً مليئاً بالدفء، وحياةً تزهر بضحكاتنا. أريد أن نكبر سوياً، أن نتقاسم القهوة في الصباح والمغامرات في المساء. أنتِ الوعد الذي قطعته لقلبي بأن أصونه وأحبكِ أكثر في كل ثانية تمر.</p>
+                    <p>أتخيل مستقبلنا معاً، بيتاً مليئاً بالدفء، وحياةً تزهر بضحكاتنا. أريد أن نكبر سوياً، أن نتقاسم القهوة في الصباح والمغامرات في المساء. أنتِ الوعد الذي قطعته لقلبي بأن أصونه وأحبكِ أكثر في كل ثانية تمر. 🏰☕️</p>
 
                     <div className="bg-accent/5 p-4 rounded-xl border-r-4 border-accent space-y-4">
                        <p className="text-accent text-base">لتلوميني لان اني اتحارش واغازلج هواي اني صقطة وانتي تشكين شك 😂😂</p>
@@ -200,9 +204,9 @@ export function ProposalFlow() {
                     </div>
 
                     <div className="space-y-4 pt-4 border-t border-accent/10">
-                       <p>أنتِ جمانتي الفريدة، اللؤلؤة التي تتلألأ في سمائي المظلمة. كل تفصيلة فيكِ هي معجزة بالنسبة لي، من لمعة عينيكِ إلى دفء يديكِ. يا بعد روحي، يا كل أهلي وناسي، ربي يحفظج لي طول العمر.</p>
+                       <p>أنتِ جمانتي الفريدة، اللؤلؤة التي تتلألأ في سمائي المظلمة. كل تفصيلة فيكِ هي معجزة بالنسبة لي، من لمعة عينيكِ إلى دفء يديكِ. يا بعد روحي، يا كل أهلي وناسي، ربي يحفظج لي طول العمر. 💎🧿</p>
                        
-                       <p>لا تظني يوماً أن حبي لكِ قد ينقص، بل هو كالورد، يزداد جمالاً وعطراً مع كل صباح جديد نعيشه سوياً.</p>
+                       <p>لا تظني يوماً أن حبي لكِ قد ينقص، بل هو كالورد، يزداد جمالاً وعطراً مع كل صباح جديد نعيشه سوياً. 🌷☁️</p>
                     </div>
 
                     <div className="text-center py-6 text-sm md:text-base font-headline font-black text-accent italic leading-loose">
@@ -215,7 +219,7 @@ export function ProposalFlow() {
 
                   <div className="h-0.5 w-32 bg-accent/20 mx-auto my-8" />
                   <div className="flex flex-col items-center gap-3">
-                    <p className="text-xl font-headline text-accent font-black animate-bounce">احبج للموت</p>
+                    <p className="text-xl font-headline text-accent font-black animate-bounce">احبج للموت 💋</p>
                     <div className="flex items-center gap-4">
                       <span className="text-lg font-headline text-accent font-black">نونو 💋</span>
                       <Heart className="fill-accent text-accent w-6 h-6" />
