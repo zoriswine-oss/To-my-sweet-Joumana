@@ -115,11 +115,34 @@ export function ProposalFlow() {
         </Card>
       ) : (
         <Card className="max-w-3xl w-full p-6 md:p-10 glass-card rounded-[3.5rem] relative z-20 animate-fade-in overflow-y-auto max-h-[90vh]">
-          <div className="flex justify-center gap-4 items-center mb-6">
+          {/* Header */}
+          <div className="flex justify-center gap-4 items-center mb-10">
             <Heart size={40} className="fill-accent text-accent animate-pulse" />
             <h1 className="text-2xl md:text-4xl font-headline text-accent font-black">جمانة الأبدية 🌹💍</h1>
           </div>
 
+          {/* Music Section First */}
+          <div className="text-center mb-8 space-y-4">
+            <p className="text-xl md:text-2xl font-headline text-accent font-black animate-bounce">(اغنيتنا احنا) 🎵✨</p>
+            <div className="w-full aspect-video rounded-2xl overflow-hidden shadow-2xl border-4 border-white/50 bg-black">
+              <iframe 
+                width="100%" 
+                height="100%" 
+                src="https://www.youtube.com/embed/-q1qOfIKyRg?autoplay=1&start=186&rel=0" 
+                title="قلب على الورقه نرسم"
+                frameBorder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowFullScreen
+              />
+            </div>
+          </div>
+
+          {/* Huge Spacer - to hide the message initially */}
+          <div className="h-[60vh] flex flex-col items-center justify-center">
+             <p className="text-accent/60 animate-bounce text-sm">انزلي جوة يا روحي... 👇🌹</p>
+          </div>
+
+          {/* Message Content */}
           <div className="text-right space-y-6 text-sm md:text-base font-body font-bold text-[#3d0303] leading-loose italic">
             <p className="text-xl text-[#8b0000] border-b-2 border-[#8b0000]/20 pb-2 text-center">إلى جمانة، حبيبتي الأبدية... 💌</p>
             
@@ -151,23 +174,8 @@ export function ProposalFlow() {
                 <Heart className="fill-accent text-accent w-8 h-8" />
               </div>
             </div>
-          </div>
 
-          {/* Hidden YouTube Player that autoplays upon acceptance */}
-          <div className="mt-8">
-            <div className="w-full aspect-video rounded-2xl overflow-hidden shadow-2xl border-4 border-white/50 bg-black">
-              <iframe 
-                width="100%" 
-                height="100%" 
-                src="https://www.youtube.com/embed/-q1qOfIKyRg?autoplay=1&start=186&rel=0" 
-                title="قلب على الورقه نرسم"
-                frameBorder="0" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                allowFullScreen
-              />
-            </div>
-            
-            <div className="mt-6">
+            <div className="mt-6 text-center">
               <Button 
                 onClick={() => window.location.reload()}
                 variant="ghost"
