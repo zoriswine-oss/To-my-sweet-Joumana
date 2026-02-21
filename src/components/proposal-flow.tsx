@@ -6,7 +6,6 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Heart, Music, Play, Pause, RefreshCcw } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const storySteps = [
   {
@@ -62,8 +61,6 @@ export function ProposalFlow() {
   const [accepted, setAccepted] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
 
-  const kittyToys = PlaceHolderImages.filter(img => img.id.startsWith('kitty-toy'));
-
   const nextStep = () => {
     if (currentStep < storySteps.length - 1) {
       setCurrentStep(currentStep + 1);
@@ -82,20 +79,6 @@ export function ProposalFlow() {
       
       {!accepted ? (
         <Card className="max-w-2xl w-full p-8 md:p-12 glass-card rounded-[3.5rem] relative overflow-hidden z-20 transition-all duration-500">
-          <div className="absolute top-4 left-4 rotate-[-10deg] animate-float">
-             {kittyToys[0]?.imageUrl && (
-               <div className="relative w-16 h-16 rounded-full border-4 border-white shadow-xl overflow-hidden bg-white">
-                 <Image 
-                   src={kittyToys[0].imageUrl} 
-                   alt="Kitty Sticker" 
-                   width={64} 
-                   height={64} 
-                   className="object-cover"
-                 />
-               </div>
-             )}
-          </div>
-
           <div className="space-y-6 min-h-[300px] flex flex-col justify-center relative z-10">
             {!showProposal ? (
               <div key={currentStep} className="animate-fade-in space-y-8">

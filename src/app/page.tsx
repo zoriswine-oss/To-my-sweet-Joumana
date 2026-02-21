@@ -1,4 +1,3 @@
-
 import { SparkleBackground } from '@/components/sparkle-background';
 import { ProposalFlow } from '@/components/proposal-flow';
 

@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useEffect, useState } from 'react';
@@ -36,8 +35,6 @@ export function SparkleBackground() {
           }}
         />
       ))}
-      
-      {/* Decorative overlays */}
       <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent backdrop-blur-[1px]" />
     </div>
   );
