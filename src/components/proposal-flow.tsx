@@ -93,7 +93,7 @@ export function ProposalFlow() {
       
       {/* Background Roses for Final Scene */}
       {accepted && roseBg && (
-        <div className="fixed inset-0 opacity-40 pointer-events-none z-0">
+        <div className="fixed inset-0 opacity-30 pointer-events-none z-0">
           <Image 
             src={roseBg} 
             alt="Roses Background"
