@@ -59,7 +59,6 @@ export function ProposalFlow() {
   const [currentStep, setCurrentStep] = useState(0);
   const [showProposal, setShowProposal] = useState(false);
   const [accepted, setAccepted] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
 
   const nextStep = () => {
     if (currentStep < storySteps.length - 1) {
@@ -71,11 +70,16 @@ export function ProposalFlow() {
 
   const handleAccept = () => {
     setAccepted(true);
-    setIsPlaying(true);
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-4 text-center overflow-x-hidden transition-all duration-1000 bg-animate" dir="rtl">
+    <div 
+      className={cn(
+        "flex flex-col items-center justify-center min-h-screen p-4 text-center overflow-x-hidden transition-all duration-1000",
+        accepted ? "bg-[#c2185b]" : "bg-animate"
+      )} 
+      dir="rtl"
+    >
       
       {!accepted ? (
         <Card className="max-w-2xl w-full p-8 md:p-12 glass-card rounded-[3.5rem] relative overflow-hidden z-20 transition-all duration-500">
@@ -146,17 +150,18 @@ export function ProposalFlow() {
             </div>
           </div>
 
-          <div className="mt-8 flex flex-col items-center gap-4">
-            <div className="bg-white/80 p-3 rounded-full shadow-lg flex items-center gap-4 backdrop-blur-md border-2 border-pink-200">
-              <Music className="w-5 h-5 text-pink-500 animate-spin-slow" />
-              <Button 
-                variant="ghost" 
-                size="icon" 
-                className="rounded-full text-pink-600"
-                onClick={() => setIsPlaying(!isPlaying)}
-              >
-                {isPlaying ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6" />}
-              </Button>
+          <div className="mt-8 flex flex-col items-center gap-6">
+            {/* External Web Player (YouTube) */}
+            <div className="w-full aspect-video rounded-2xl overflow-hidden shadow-2xl border-4 border-white/50">
+              <iframe 
+                width="100%" 
+                height="100%" 
+                src="https://www.youtube.com/embed/-q1qOfIKyRg?autoplay=1&start=186" 
+                title="قلب على الورقه نرسم"
+                frameBorder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowFullScreen
+              />
             </div>
 
             <Button 
@@ -166,16 +171,6 @@ export function ProposalFlow() {
             >
               <RefreshCcw className="ml-2 w-4 h-4" /> نعيد القصة؟ 🎀
             </Button>
-          </div>
-
-          {/* Music integration */}
-          <div className="hidden">
-            <iframe 
-              width="0" 
-              height="0" 
-              src={`https://www.youtube.com/embed/-q1qOfIKyRg?autoplay=1&start=186&enablejsapi=1${!isPlaying ? '&mute=1' : ''}`} 
-              allow="autoplay"
-            />
           </div>
         </Card>
       )}
