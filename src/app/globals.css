@@ -33,44 +33,53 @@
   }
   body {
     @apply bg-background text-foreground transition-colors duration-1000 overflow-x-hidden;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
   }
 }
 
 .liquid-glass {
-  background: rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(15px) saturate(180%);
-  -webkit-backdrop-filter: blur(15px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  box-shadow: 0 8px 32px 0 rgba(255, 182, 193, 0.4);
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(255, 182, 193, 0.3);
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.45);
-  backdrop-filter: blur(20px);
-  border: 2px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(25px);
+  border: 2px solid rgba(255, 255, 255, 0.5);
   box-shadow: 
-    0 4px 25px rgba(255, 182, 193, 0.3),
-    inset 0 0 20px rgba(255, 255, 255, 0.6);
+    0 10px 40px rgba(255, 182, 193, 0.25),
+    inset 0 0 25px rgba(255, 255, 255, 0.5);
 }
 
 .crimson-theme {
-  --background: 355 100% 10%;
+  --background: 355 100% 8%;
   --foreground: 0 0% 100%;
   --primary: 355 100% 50%;
-  --accent: 355 100% 30%;
-  background-color: #4a0404;
-  background-image: radial-gradient(circle at center, #8b0000 0%, #4a0404 100%);
+  --accent: 355 100% 40%;
+  background-color: #3d0303;
+  background-image: radial-gradient(circle at center, #6e0000 0%, #3d0303 100%);
 }
 
 @keyframes float {
   0% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-15px) rotate(3deg); }
+  50% { transform: translateY(-20px) rotate(4deg); }
   100% { transform: translateY(0px) rotate(0deg); }
 }
 
 .animate-float {
-  animation: float 5s ease-in-out infinite;
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
 }
 
 @keyframes gradient-flow {
@@ -82,74 +91,91 @@
 .bg-animate {
   background: linear-gradient(-45deg, #ffc0cb, #ffb6c1, #ffe4e1, #fff0f5);
   background-size: 400% 400%;
-  animation: gradient-flow 12s ease infinite;
+  animation: gradient-flow 15s ease infinite;
 }
 
-/* Envelope Styles */
+/* Redesigned Valentine Envelope Styles */
 .envelope-container {
   position: relative;
   width: 100%;
-  max-width: 600px;
-  height: 400px;
+  max-width: 550px;
+  height: 350px;
   margin: 0 auto;
+  perspective: 1000px;
 }
 
 .envelope {
   position: relative;
   width: 100%;
   height: 100%;
-  background-color: #ff4d6d;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-  border-radius: 10px;
+  background-color: #e63946;
+  border-radius: 8px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
 }
 
-.envelope:before {
-  content: "";
+.envelope-flap {
   position: absolute;
   top: 0;
   left: 0;
   width: 0;
   height: 0;
-  border-left: 300px solid transparent;
-  border-right: 300px solid transparent;
-  border-top: 200px solid #ff758f;
+  border-left: 275px solid transparent;
+  border-right: 275px solid transparent;
+  border-top: 180px solid #f94144;
   z-index: 5;
-  transition: transform 0.8s ease;
   transform-origin: top;
+  transition: transform 0.8s ease 0.2s;
 }
 
-.envelope.open:before {
+.envelope.open .envelope-flap {
   transform: rotateX(180deg);
-  z-index: 0;
+  z-index: 1;
+}
+
+.envelope-pocket {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #d90429;
+  border-radius: 0 0 8px 8px;
+  clip-path: polygon(0 40%, 50% 100%, 100% 40%, 100% 100%, 0 100%);
+  z-index: 4;
 }
 
 .letter {
   position: absolute;
-  bottom: 0;
-  left: 10%;
-  width: 80%;
-  height: 90%;
-  background-color: white;
-  padding: 2rem;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-  transition: transform 1s ease 0.8s;
+  bottom: 10px;
+  left: 5%;
+  width: 90%;
+  height: 95%;
+  background-color: #fff9fa;
+  padding: 1.5rem;
+  box-shadow: 0 0 20px rgba(0,0,0,0.1);
+  transition: transform 1s ease 1s;
   z-index: 2;
   overflow-y: auto;
-  border-radius: 5px;
-  color: #333;
+  border-radius: 4px;
+  color: #2b2d42;
 }
 
 .envelope.open .letter {
-  transform: translateY(-50%);
+  transform: translateY(-55%) scale(1.05);
 }
 
 @media (max-width: 768px) {
   .envelope-container {
-    height: 300px;
+    height: 280px;
   }
-  .envelope:before {
-    border-left-width: 150px;
-    border-right-width: 150px;
-    border-top-width: 100px;
+  .envelope-flap {
+    border-left-width: 180px;
+    border-right-width: 180px;
+    border-top-width: 130px;
+  }
+  .envelope.open .letter {
+    transform: translateY(-50%) scale(1);
   }
 }
