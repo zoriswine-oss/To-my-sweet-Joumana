@@ -2,16 +2,28 @@
 {
   "placeholderImages": [
     {
-      "id": "romantic-flowers",
-      "description": "A beautiful bouquet of pink and purple flowers",
-      "imageUrl": "https://picsum.photos/seed/bloom1/800/600",
-      "imageHint": "pink flowers"
+      "id": "kitty-toy-1",
+      "description": "A cute Hello Kitty plush toy with a pink bow",
+      "imageUrl": "https://picsum.photos/seed/kitty1/200/200",
+      "imageHint": "hello kitty toy"
     },
     {
-      "id": "starry-night",
-      "description": "A romantic starry night sky with soft gradients",
-      "imageUrl": "https://picsum.photos/seed/bloom2/1920/1080",
-      "imageHint": "starry sky"
+      "id": "kitty-toy-2",
+      "description": "Hello Kitty figurine sitting on a cloud",
+      "imageUrl": "https://picsum.photos/seed/kitty2/200/200",
+      "imageHint": "kitty figurine"
+    },
+    {
+      "id": "red-roses-bg",
+      "description": "A dense bed of deep crimson red roses",
+      "imageUrl": "https://picsum.photos/seed/roses1/1200/800",
+      "imageHint": "red roses"
+    },
+    {
+      "id": "single-rose",
+      "description": "A beautiful single red rose with dew drops",
+      "imageUrl": "https://picsum.photos/seed/rose2/300/300",
+      "imageHint": "single rose"
     }
   ]
 }
