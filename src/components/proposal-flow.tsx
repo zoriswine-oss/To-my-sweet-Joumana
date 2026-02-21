@@ -53,6 +53,7 @@ export function ProposalFlow() {
 
   const kittyToys = PlaceHolderImages.filter(img => img.id.startsWith('kitty-toy'));
   const roses = PlaceHolderImages.filter(img => img.id.includes('rose'));
+  const roseBg = roses.find(r => r.id === 'red-roses-bg')?.imageUrl;
 
   const nextStep = () => {
     if (currentStep < storySteps.length - 1) {
@@ -86,10 +87,10 @@ export function ProposalFlow() {
     )} dir="rtl">
       
       {/* Background Roses for Final Scene */}
-      {accepted && (
+      {accepted && roseBg && (
         <div className="absolute inset-0 opacity-40 pointer-events-none">
           <Image 
-            src={roses.find(r => r.id === 'red-roses-bg')?.imageUrl || ''} 
+            src={roseBg} 
             alt="Roses Background"
             fill
             className="object-cover"
@@ -102,26 +103,30 @@ export function ProposalFlow() {
           {/* Kitty Toy Stickers */}
           <div className="absolute -top-6 -left-6 rotate-[-15deg] animate-float">
             <div className="relative w-24 h-24 rounded-full border-4 border-white shadow-lg overflow-hidden">
-               <Image 
-                 src={kittyToys[0]?.imageUrl || ''} 
-                 alt="Kitty Sticker" 
-                 width={100} 
-                 height={100} 
-                 className="object-cover"
-                 data-ai-hint="hello kitty"
-               />
+               {kittyToys[0]?.imageUrl && (
+                 <Image 
+                   src={kittyToys[0].imageUrl} 
+                   alt="Kitty Sticker" 
+                   width={100} 
+                   height={100} 
+                   className="object-cover"
+                   data-ai-hint="hello kitty"
+                 />
+               )}
             </div>
           </div>
           <div className="absolute -bottom-6 -right-6 rotate-[15deg] animate-float delay-1000">
             <div className="relative w-24 h-24 rounded-full border-4 border-white shadow-lg overflow-hidden">
-               <Image 
-                 src={kittyToys[1]?.imageUrl || ''} 
-                 alt="Kitty Sticker" 
-                 width={100} 
-                 height={100} 
-                 className="object-cover"
-                 data-ai-hint="kitty toy"
-               />
+               {kittyToys[1]?.imageUrl && (
+                 <Image 
+                   src={kittyToys[1].imageUrl} 
+                   alt="Kitty Sticker" 
+                   width={100} 
+                   height={100} 
+                   className="object-cover"
+                   data-ai-hint="kitty toy"
+                 />
+               )}
             </div>
           </div>
 
@@ -164,11 +169,11 @@ export function ProposalFlow() {
         <div className="animate-fade-in max-w-4xl w-full space-y-12 px-4 relative z-20">
           <div className="flex justify-center gap-8 items-center mb-8">
              <div className="relative w-32 h-32 rounded-full border-8 border-accent shadow-2xl animate-bounce overflow-hidden">
-                <Image src={kittyToys[0].imageUrl} alt="Kitty" width={128} height={128} />
+                {kittyToys[0]?.imageUrl && <Image src={kittyToys[0].imageUrl} alt="Kitty" width={128} height={128} />}
              </div>
              <Heart size={100} className="fill-accent text-accent animate-pulse drop-shadow-[0_0_30px_rgba(255,0,0,0.8)]" />
              <div className="relative w-32 h-32 rounded-full border-8 border-accent shadow-2xl animate-bounce delay-300 overflow-hidden">
-                <Image src={kittyToys[1].imageUrl} alt="Kitty" width={128} height={128} />
+                {kittyToys[1]?.imageUrl && <Image src={kittyToys[1].imageUrl} alt="Kitty" width={128} height={128} />}
              </div>
           </div>
           
