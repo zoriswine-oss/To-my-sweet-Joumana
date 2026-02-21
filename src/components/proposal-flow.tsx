@@ -1,11 +1,9 @@
-
 "use client";
 
 import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Heart, Music, Play, Pause, RefreshCcw } from 'lucide-react';
-import { generateCelebrationMessage } from '@/ai/flows/generate-celebration-message';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -22,22 +20,22 @@ const storySteps = [
     buttonText: "اي ادري"
   },
   {
-    text: "منذ اللحظة الأولى التي التقينا فيها، صار عالمي وردي وأجمل بكثير.",
+    text: "من أول يوم شفتج بي، صار عالمي وردي وأحلى بهواية.",
     type: "story",
     buttonText: "وبعد؟"
   },
   {
-    text: "كل ضحكة وكل لحظة سوا، خلتني أحس إني أسعد نونو بالكون.",
+    text: "كل ضحكة وكل لحظة سوا، خلتني أحس إني أسعد نونو بالدنيا.",
     type: "story",
     buttonText: "كمل..."
   },
   {
-    text: "أنتِ صديقتي المفضلة، وتوأم روحي، والي أريد أقضي كل عمري وياها.",
+    text: "أنتِ صديقتي وأغلى ناسي، وتوأم روحي، والي أريد أقضي عمري كله وياها.",
     type: "story",
     buttonText: "متابعة"
   },
   {
-    text: "أريد نبني حياة كلها حب وجمال، مثل قلبج الطيب.",
+    text: "أريد نبني حياة كلها حب وجمال، مثل قلبج الطيب والدافئ.",
     type: "story",
     buttonText: "أوكي..."
   }
@@ -47,13 +45,23 @@ export function ProposalFlow() {
   const [currentStep, setCurrentStep] = useState(0);
   const [showProposal, setShowProposal] = useState(false);
   const [accepted, setAccepted] = useState(false);
-  const [loadingMsg, setLoadingMsg] = useState(false);
-  const [aiMessage, setAiMessage] = useState("");
+  const [envelopeOpen, setEnvelopeOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
 
   const kittyToys = PlaceHolderImages.filter(img => img.id.startsWith('kitty-toy'));
   const roses = PlaceHolderImages.filter(img => img.id.includes('rose'));
   const roseBg = roses.find(r => r.id === 'red-roses-bg')?.imageUrl;
+
+  const finalMessage = "إلى جمانة، حبيبتي الأبدية، كل نبضة قلبٍ تناديكِ وتتوق إلى مستقبلٍ يزهر بالحب والسعادة اللامتناهية بجانبكِ. أنتِ النور الذي أضاء دربي، والوعد الذي أعيشه كل يوم. أتخيل أيامنا القادمة معًا، مليئة بالضحكات الصادقة، المغامرات التي لا تُنسى، والأحلام التي نحققها سويًا تحت سماء حبنا الذي لا يعرف حدودًا. يا جمانة، أنتِ قصتي الأجمل، وحكايتي الأبدية. أحبكِ، نونو.";
+
+  useEffect(() => {
+    if (accepted) {
+      const timer = setTimeout(() => {
+        setEnvelopeOpen(true);
+      }, 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [accepted]);
 
   const nextStep = () => {
     if (currentStep < storySteps.length - 1) {
@@ -63,32 +71,20 @@ export function ProposalFlow() {
     }
   };
 
-  const handleAccept = async () => {
+  const handleAccept = () => {
     setAccepted(true);
     setIsPlaying(true);
-    setLoadingMsg(true);
-    try {
-      const result = await generateCelebrationMessage({
-        proposerName: "نونو",
-        proposeeName: "جمانة"
-      });
-      setAiMessage(result.message);
-    } catch (error) {
-      setAiMessage("جمانة الغالية، مبروك علينا هذا الحب. رح نبني أحلى حياة سوا!");
-    } finally {
-      setLoadingMsg(false);
-    }
   };
 
   return (
     <div className={cn(
-      "flex flex-col items-center justify-center min-h-screen p-6 text-center overflow-hidden transition-all duration-1000",
+      "flex flex-col items-center justify-center min-h-screen p-4 text-center overflow-x-hidden transition-all duration-1000",
       accepted ? "crimson-theme" : "bg-animate"
     )} dir="rtl">
       
       {/* Background Roses for Final Scene */}
       {accepted && roseBg && (
-        <div className="absolute inset-0 opacity-40 pointer-events-none">
+        <div className="fixed inset-0 opacity-40 pointer-events-none z-0">
           <Image 
             src={roseBg} 
             alt="Roses Background"
@@ -99,30 +95,30 @@ export function ProposalFlow() {
       )}
 
       {!accepted ? (
-        <Card className="max-w-2xl w-full p-8 md:p-12 glass-card rounded-[4rem] relative overflow-hidden z-20">
+        <Card className="max-w-3xl w-full p-6 md:p-10 glass-card rounded-[3rem] relative overflow-hidden z-20">
           {/* Kitty Toy Stickers */}
-          <div className="absolute -top-6 -left-6 rotate-[-15deg] animate-float">
-            <div className="relative w-24 h-24 rounded-full border-4 border-white shadow-lg overflow-hidden">
+          <div className="absolute -top-4 -left-4 rotate-[-15deg] animate-float">
+            <div className="relative w-20 h-20 rounded-full border-4 border-white shadow-lg overflow-hidden bg-white">
                {kittyToys[0]?.imageUrl && (
                  <Image 
                    src={kittyToys[0].imageUrl} 
                    alt="Kitty Sticker" 
-                   width={100} 
-                   height={100} 
+                   width={80} 
+                   height={80} 
                    className="object-cover"
                    data-ai-hint="hello kitty"
                  />
                )}
             </div>
           </div>
-          <div className="absolute -bottom-6 -right-6 rotate-[15deg] animate-float delay-1000">
-            <div className="relative w-24 h-24 rounded-full border-4 border-white shadow-lg overflow-hidden">
+          <div className="absolute -bottom-4 -right-4 rotate-[15deg] animate-float delay-1000">
+            <div className="relative w-20 h-20 rounded-full border-4 border-white shadow-lg overflow-hidden bg-white">
                {kittyToys[1]?.imageUrl && (
                  <Image 
                    src={kittyToys[1].imageUrl} 
                    alt="Kitty Sticker" 
-                   width={100} 
-                   height={100} 
+                   width={80} 
+                   height={80} 
                    className="object-cover"
                    data-ai-hint="kitty toy"
                  />
@@ -130,135 +126,131 @@ export function ProposalFlow() {
             </div>
           </div>
 
-          <div className="space-y-10 min-h-[350px] flex flex-col justify-center relative z-10">
+          <div className="space-y-6 min-h-[300px] flex flex-col justify-center relative z-10">
             {!showProposal ? (
-              <div key={currentStep} className="animate-fade-in space-y-8">
+              <div key={currentStep} className="animate-fade-in space-y-6">
                 <p className={cn(
-                  "text-4xl md:text-6xl font-headline font-bold leading-tight drop-shadow-sm",
-                  currentStep === 0 ? "text-primary-foreground text-5xl md:text-7xl" : "text-accent"
+                  "text-2xl md:text-4xl font-headline font-bold leading-tight drop-shadow-sm",
+                  currentStep === 0 ? "text-primary-foreground text-3xl md:text-5xl" : "text-accent"
                 )}>
                   {storySteps[currentStep].text}
                 </p>
                 <Button 
                   onClick={nextStep}
-                  className="rounded-full px-12 py-8 bg-primary hover:bg-primary/80 text-primary-foreground text-2xl shadow-xl transition-all hover:scale-110 active:scale-95 font-body border-4 border-white"
+                  className="rounded-full px-8 py-6 bg-primary hover:bg-primary/80 text-primary-foreground text-xl shadow-xl transition-all hover:scale-105 active:scale-95 border-2 border-white"
                 >
                   {storySteps[currentStep].buttonText}
                 </Button>
               </div>
             ) : (
-              <div className="animate-fade-in space-y-12">
-                <h2 className="text-4xl md:text-7xl font-headline text-accent font-extrabold leading-tight drop-shadow-lg">
+              <div className="animate-fade-in space-y-8">
+                <h2 className="text-3xl md:text-5xl font-headline text-accent font-extrabold leading-tight drop-shadow-lg">
                   جمانة، تقبلين تتزوجيني؟ 🎀
                 </h2>
-                <div className="flex flex-col items-center gap-8">
+                <div className="flex flex-col items-center gap-6">
                   <Button 
                     onClick={handleAccept}
-                    size="lg"
-                    className="bg-accent hover:bg-accent/90 text-white font-bold text-4xl py-12 px-24 rounded-full shadow-2xl animate-pulse-soft border-8 border-white/50"
+                    size="default"
+                    className="bg-accent hover:bg-accent/90 text-white font-bold text-2xl py-6 px-12 rounded-full shadow-2xl animate-pulse-soft border-4 border-white/50"
                   >
-                    أي طبعاً! <Heart className="mr-3 fill-current w-12 h-12" />
+                    أي طبعاً! <Heart className="mr-2 fill-current w-8 h-8" />
                   </Button>
-                  <p className="text-primary-foreground font-body italic text-2xl drop-shadow-md">أحبج كومة!</p>
+                  <p className="text-primary-foreground font-body italic text-lg drop-shadow-md">أحبج كومة!</p>
                 </div>
               </div>
             )}
           </div>
         </Card>
       ) : (
-        <div className="animate-fade-in max-w-4xl w-full space-y-12 px-4 relative z-20">
-          <div className="flex justify-center gap-8 items-center mb-8">
-             <div className="relative w-32 h-32 rounded-full border-8 border-accent shadow-2xl animate-bounce overflow-hidden">
-                {kittyToys[0]?.imageUrl && <Image src={kittyToys[0].imageUrl} alt="Kitty" width={128} height={128} />}
+        <div className="animate-fade-in max-w-5xl w-full space-y-8 px-4 relative z-20">
+          <div className="flex justify-center gap-6 items-center mb-4">
+             <div className="relative w-24 h-24 rounded-full border-4 border-accent shadow-2xl animate-bounce overflow-hidden bg-white">
+                {kittyToys[0]?.imageUrl && <Image src={kittyToys[0].imageUrl} alt="Kitty" width={96} height={96} />}
              </div>
-             <Heart size={100} className="fill-accent text-accent animate-pulse drop-shadow-[0_0_30px_rgba(255,0,0,0.8)]" />
-             <div className="relative w-32 h-32 rounded-full border-8 border-accent shadow-2xl animate-bounce delay-300 overflow-hidden">
-                {kittyToys[1]?.imageUrl && <Image src={kittyToys[1].imageUrl} alt="Kitty" width={128} height={128} />}
+             <Heart size={60} className="fill-accent text-accent animate-pulse drop-shadow-[0_0_20px_rgba(255,0,0,0.8)]" />
+             <div className="relative w-24 h-24 rounded-full border-4 border-accent shadow-2xl animate-bounce delay-300 overflow-hidden bg-white">
+                {kittyToys[1]?.imageUrl && <Image src={kittyToys[1].imageUrl} alt="Kitty" width={96} height={96} />}
              </div>
           </div>
           
-          <h1 className="text-7xl md:text-9xl font-headline text-white font-black leading-tight drop-shadow-[0_5px_15px_rgba(0,0,0,0.5)]">
+          <h1 className="text-5xl md:text-7xl font-headline text-white font-black leading-tight drop-shadow-[0_5px_15px_rgba(0,0,0,0.5)]">
             أحلى جمانة
           </h1>
-          
-          <Card className="p-8 md:p-16 border-8 border-white/20 bg-black/40 backdrop-blur-3xl shadow-[0_20px_80px_rgba(139,0,0,0.6)] rounded-[5rem] relative">
-            {/* Music Player UI */}
-            <div className="absolute -top-12 left-1/2 -translate-x-1/2">
-               <div className="bg-white p-4 rounded-3xl shadow-2xl border-4 border-accent flex items-center gap-4 animate-float">
-                  <div className="w-12 h-12 rounded-full bg-accent flex items-center justify-center text-white">
-                    <Music className="w-6 h-6" />
-                  </div>
-                  <div className="text-left pr-4">
-                    <p className="text-xs text-muted-foreground font-bold">Now Playing</p>
-                    <p className="text-sm font-black text-accent truncate max-w-[120px]">حب الأبد</p>
-                  </div>
-                  <Button 
-                    variant="ghost" 
-                    size="icon" 
-                    className="rounded-full text-accent hover:bg-accent/10"
-                    onClick={() => setIsPlaying(!isPlaying)}
-                  >
-                    {isPlaying ? <Pause /> : <Play />}
-                  </Button>
-               </div>
-            </div>
 
-            {/* Hidden Youtube Embed */}
-            {isPlaying && (
+          {/* Valentine Envelope */}
+          <div className="envelope-container mt-8">
+            <div className={cn("envelope", envelopeOpen && "open")}>
+              <div className="letter text-right">
+                <div className="relative">
+                  <span className="absolute -top-6 -right-6 text-4xl">🌹</span>
+                  <p className="text-lg md:text-xl font-body text-gray-800 leading-relaxed font-bold italic">
+                    {finalMessage}
+                  </p>
+                  <div className="h-0.5 w-32 bg-accent/30 mx-auto my-6" />
+                  <div className="flex justify-center items-center gap-4">
+                    <span className="text-xl font-headline text-accent font-black">نونو & جمانة</span>
+                    <Heart className="fill-accent text-accent w-6 h-6" />
+                    <span className="text-xl font-headline text-accent font-black">إلى الأبد</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Music Player UI */}
+          <div className="mt-8 mx-auto max-w-sm">
+             <div className="bg-white/90 p-4 rounded-3xl shadow-2xl border-4 border-accent flex items-center justify-between gap-4 animate-float backdrop-blur-md">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-accent flex items-center justify-center text-white">
+                    <Music className="w-5 h-5" />
+                  </div>
+                  <div className="text-right">
+                    <p className="text-[10px] text-muted-foreground font-bold">يشتغل الآن</p>
+                    <p className="text-xs font-black text-accent truncate max-w-[100px]">قلب على الورقة</p>
+                  </div>
+                </div>
+                <Button 
+                  variant="ghost" 
+                  size="icon" 
+                  className="rounded-full text-accent hover:bg-accent/10 w-10 h-10"
+                  onClick={() => setIsPlaying(!isPlaying)}
+                >
+                  {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5" />}
+                </Button>
+             </div>
+          </div>
+
+          {/* YouTube Embed Fix */}
+          {isPlaying && (
+            <div className="hidden">
               <iframe 
                 width="0" 
                 height="0" 
-                src="https://www.youtube.com/embed/-q1qOfIKyRg?start=186&autoplay=1" 
+                src="https://www.youtube.com/embed/-q1qOfIKyRg?autoplay=1&start=186&enablejsapi=1" 
                 title="YouTube music" 
                 allow="autoplay"
-                className="hidden"
               />
-            )}
-            
-            {loadingMsg ? (
-              <div className="flex flex-col items-center gap-6 py-12">
-                <div className="w-20 h-20 border-8 border-accent border-t-transparent rounded-full animate-spin" />
-                <p className="font-body text-white animate-pulse text-3xl font-bold">الحب يزهر بجمال الورد...</p>
-              </div>
-            ) : (
-              <div className="space-y-8 animate-fade-in">
-                <div className="relative inline-block">
-                  <span className="absolute -top-10 -right-10 text-6xl">🌹</span>
-                  <p className="text-3xl md:text-5xl font-body text-white leading-relaxed font-medium italic drop-shadow-md">
-                    "{aiMessage}"
-                  </p>
-                  <span className="absolute -bottom-10 -left-10 text-6xl">🌹</span>
-                </div>
-                
-                <div className="h-1 w-64 bg-accent/40 mx-auto rounded-full mt-12" />
-                
-                <div className="flex justify-center items-center gap-6 pt-4">
-                  <span className="text-3xl font-headline text-accent font-black">نونو & جمانة</span>
-                  <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-lg border-2 border-accent">
-                    <Heart className="fill-accent text-accent w-8 h-8" />
-                  </div>
-                  <span className="text-3xl font-headline text-accent font-black">إلى الأبد</span>
-                </div>
-              </div>
-            )}
-          </Card>
+            </div>
+          )}
 
-          <Button 
-            onClick={() => window.location.reload()}
-            variant="ghost"
-            className="text-white hover:text-accent transition-all font-body text-xl font-bold border-2 border-white/30 rounded-full px-10 py-6 hover:bg-white/10"
-          >
-            <RefreshCcw className="ml-2 w-6 h-6" /> شوفي مرة ثانية 🎀
-          </Button>
+          <div className="pt-8">
+            <Button 
+              onClick={() => window.location.reload()}
+              variant="ghost"
+              className="text-white hover:text-accent transition-all font-body text-lg font-bold border-2 border-white/30 rounded-full px-8 py-4 hover:bg-white/10"
+            >
+              <RefreshCcw className="ml-2 w-5 h-5" /> شوفي مرة ثانية 🎀
+            </Button>
+          </div>
         </div>
       )}
 
-      {/* Scattered Roses and Bows */}
+      {/* Scattered Flowers and Bows */}
       <div className="fixed inset-0 pointer-events-none opacity-20 z-0">
-        <div className="absolute top-[10%] left-[5%] text-8xl animate-float">🌹</div>
-        <div className="absolute top-[20%] right-[10%] text-7xl animate-float delay-700">🎀</div>
-        <div className="absolute bottom-[15%] left-[15%] text-9xl animate-float delay-1000">🌹</div>
-        <div className="absolute bottom-[30%] right-[5%] text-8xl animate-float delay-300">🎀</div>
+        <div className="absolute top-[10%] left-[5%] text-6xl animate-float">🌹</div>
+        <div className="absolute top-[20%] right-[10%] text-5xl animate-float delay-700">🎀</div>
+        <div className="absolute bottom-[15%] left-[15%] text-7xl animate-float delay-1000">🌹</div>
+        <div className="absolute bottom-[30%] right-[5%] text-6xl animate-float delay-300">🎀</div>
       </div>
     </div>
   );
