@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Heart, Music, Play, Pause, RefreshCcw } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
@@ -60,7 +60,6 @@ export function ProposalFlow() {
   const [currentStep, setCurrentStep] = useState(0);
   const [showProposal, setShowProposal] = useState(false);
   const [accepted, setAccepted] = useState(false);
-  const [envelopeOpen, setEnvelopeOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
 
   const kittyToys = PlaceHolderImages.filter(img => img.id.startsWith('kitty-toy'));
@@ -76,23 +75,13 @@ export function ProposalFlow() {
   const handleAccept = () => {
     setAccepted(true);
     setIsPlaying(true);
-    // Note: Audio will try to play after this user interaction
-  };
-
-  const toggleEnvelope = () => {
-    if (accepted) {
-      setEnvelopeOpen(!envelopeOpen);
-    }
   };
 
   return (
-    <div className={cn(
-      "flex flex-col items-center justify-center min-h-screen p-4 text-center overflow-x-hidden transition-all duration-1000 bg-animate"
-    )} dir="rtl">
+    <div className="flex flex-col items-center justify-center min-h-screen p-4 text-center overflow-x-hidden transition-all duration-1000 bg-animate" dir="rtl">
       
       {!accepted ? (
         <Card className="max-w-2xl w-full p-8 md:p-12 glass-card rounded-[3.5rem] relative overflow-hidden z-20 transition-all duration-500">
-          {/* Kitty Toy Sticker */}
           <div className="absolute top-4 left-4 rotate-[-10deg] animate-float">
              {kittyToys[0]?.imageUrl && (
                <div className="relative w-16 h-16 rounded-full border-4 border-white shadow-xl overflow-hidden bg-white">
@@ -110,15 +99,12 @@ export function ProposalFlow() {
           <div className="space-y-6 min-h-[300px] flex flex-col justify-center relative z-10">
             {!showProposal ? (
               <div key={currentStep} className="animate-fade-in space-y-8">
-                <p className={cn(
-                  "text-lg md:text-xl font-body font-bold leading-relaxed drop-shadow-sm text-accent transition-all duration-700",
-                  currentStep === 0 && "text-primary-foreground text-2xl md:text-3xl scale-105"
-                )}>
+                <p className="text-base md:text-lg font-body font-bold leading-relaxed drop-shadow-sm text-accent transition-all duration-700">
                   {storySteps[currentStep].text}
                 </p>
                 <Button 
                   onClick={nextStep}
-                  className="rounded-full px-6 py-4 bg-primary hover:bg-primary/80 text-primary-foreground text-base shadow-2xl transition-all hover:scale-110 active:scale-95 border-2 border-white font-bold"
+                  className="rounded-full px-6 py-4 bg-primary hover:bg-primary/80 text-primary-foreground text-sm shadow-2xl transition-all hover:scale-110 active:scale-95 border-2 border-white font-bold"
                 >
                   {storySteps[currentStep].buttonText}
                 </Button>
@@ -131,7 +117,7 @@ export function ProposalFlow() {
                 <div className="flex flex-col items-center gap-6">
                   <Button 
                     onClick={handleAccept}
-                    className="bg-accent hover:bg-accent/90 text-white font-bold text-base py-3 px-6 rounded-full shadow-2xl animate-pulse-soft border-4 border-white/50 transition-all hover:scale-110"
+                    className="bg-accent hover:bg-accent/90 text-white font-bold text-sm py-2 px-4 rounded-full shadow-2xl animate-pulse-soft border-2 border-white transition-all hover:scale-110"
                   >
                     أي طبعاً! <Heart className="mr-2 fill-current w-4 h-4" />
                   </Button>
@@ -142,157 +128,81 @@ export function ProposalFlow() {
           </div>
         </Card>
       ) : (
-        <div className="animate-fade-in max-w-4xl w-full space-y-8 px-4 relative z-20 flex flex-col items-center">
-          
-          <Card className="max-w-3xl w-full p-8 md:p-12 glass-card rounded-[3.5rem] relative overflow-visible z-20 transition-all duration-500 mb-20">
-            <div className="flex justify-center gap-4 items-center mb-8">
-              <Heart size={60} className="fill-accent text-accent animate-pulse" />
-              <h1 className="text-3xl md:text-5xl font-headline text-accent font-black drop-shadow-sm">
-                جمانة الأبدية 🌹💍
-              </h1>
-            </div>
+        <Card className="max-w-2xl w-full p-6 md:p-10 glass-card rounded-[3.5rem] relative z-20 animate-fade-in overflow-y-auto max-h-[90vh]">
+          <div className="flex justify-center gap-4 items-center mb-6">
+            <Heart size={40} className="fill-accent text-accent animate-pulse" />
+            <h1 className="text-2xl md:text-4xl font-headline text-accent font-black">جمانة الأبدية 🌹💍</h1>
+          </div>
 
-            <p className="text-accent/60 font-body text-xs animate-pulse mb-8">اضغطي على مغلف كيتي لفتح الرسالة 💋</p>
+          <div className="text-right space-y-6 text-sm md:text-base font-body font-bold text-[#3d0303] leading-loose italic">
+            <p className="text-xl text-[#8b0000] border-b-2 border-[#8b0000]/20 pb-2 text-center">إلى جمانة، حبيبتي الأبدية... 💌</p>
+            
+            <p>كل نبضة قلبٍ تناديكِ وتتوق إلى مستقبلٍ يزهر بالحب والسعادة اللامتناهية بجانبكِ. أنتِ النور الذي أضاء دربي، والوعد الذي أعيشه كل يوم. أتخيل أيامنا القادمة معًا، مليئة بالضحكات الصادقة، المغامرات التي لا تُنسى، والأحلام التي نحققها سويًا تحت سماء حبنا الذي لا يعرف حدودًا. يا جمانة، أنتِ قصتي الأجمل، وحكايتي الأبدية. ✨💖</p>
+            
+            <p>جمانة، يا أغلى ما أملك في هذا الكون الواسع. لا توجد كلمات في قواميس الحب تصف ما أشعر به تجاهكِ. منذ اللحظة الأولى التي دخلتِ فيها حياتي، تحول كل شيء إلى ألوان زاهية وضحكات لا تنتهي. أنتِ لستِ مجرد حبيبة، أنتِ الأمان الذي كنت أبحث عنه، والسند الذي لا يميل أبداً. 🏰☕️</p>
 
-            {/* Hello Kitty Envelope */}
-            <div className="envelope-container" onClick={toggleEnvelope}>
-              <div className={cn("envelope", envelopeOpen && "open")}>
-                <div className="envelope-flap flex items-center justify-center">
-                   {!envelopeOpen && <span className="text-4xl absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-full">💋</span>}
-                </div>
-                
-                {/* Pink Bow */}
-                <div className="kitty-bow">
-                  <svg width="100" height="60" viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M50 30C50 30 30 5 10 15C-10 25 10 55 50 35C90 55 110 25 90 15C70 5 50 30 50 30Z" fill="#ff4d6d" stroke="white" strokeWidth="4"/>
-                    <circle cx="50" cy="30" r="10" fill="#ff4d6d" stroke="white" strokeWidth="4"/>
-                  </svg>
-                </div>
-
-                <div className="envelope-pocket">
-                   <div className="absolute top-1/4 left-10 text-2xl">💋</div>
-                   <div className="absolute bottom-1/4 right-10 text-3xl">💋</div>
-                </div>
-
-                {/* Parchment Letter */}
-                <div className="letter text-right shadow-2xl transition-all duration-1000 bg-[#f5e6d3]">
-                  <div className="faded-hearts" />
-                  <div className="paper-ornament-top" />
-                  
-                  <div className="relative p-8 pt-20 space-y-6">
-                    <div className="text-xs md:text-sm font-body text-[#3d0303] leading-loose font-bold italic space-y-6">
-                      <p className="text-2xl text-[#8b0000] border-b-2 border-[#8b0000]/20 pb-2 text-center">إلى جمانة، نبض قلبي ونور عيوني... 💌</p>
-                      
-                      <p>جمانة، يا أغلى ما أملك في هذا الكون الواسع. لا توجد كلمات في قواميس الحب تصف ما أشعر به تجاهكِ. منذ اللحظة الأولى التي دخلتِ فيها حياتي، تحول كل شيء إلى ألوان زاهية وضحكات لا تنتهي. أنتِ لستِ مجرد حبيبة، أنتِ الأمان الذي كنت أبحث عنه، والسند الذي لا يميل أبداً. ✨💖</p>
-                      
-                      <p>أتخيل مستقبلنا معاً، بيتاً مليئاً بالدفء، وحياةً تزهر بضحكاتنا. أريد أن نكبر سوياً، أن نتقاسم القهوة في الصباح والمغامرات في المساء. أنتِ الوعد الذي قطعته لقلبي بأن أصونه وأحبكِ أكثر في كل ثانية تمر. 🏰☕️</p>
-
-                      <div className="bg-[#8b0000]/5 p-6 rounded-xl border-r-4 border-[#8b0000] space-y-4">
-                         <p className="text-[#8b0000] text-lg">لتلوميني لان اني اتحارش واغازلج هواي اني صقطة وانتي تشكين شك 😂😂</p>
-                         
-                         <div className="text-center py-4 text-base md:text-xl font-headline font-black text-[#5a0000] leading-loose">
-                           <p>أغازلها وأسرف في هواها</p>
-                           <p>كأن الله لم يخلق سواها</p>
-                           <p>ولو عيني رأت وجها جميلاً</p>
-                           <p>فإني دونما وعي أراها</p>
-                         </div>
-                      </div>
-
-                      <div className="space-y-4 pt-4">
-                         <p>أنتِ جمانتي الفريدة، اللؤلؤة التي تتلألأ في سمائي المظلمة. كل تفصيلة فيكِ هي معجزة بالنسبة لي، من لمعة عينيكِ إلى دفء يديكِ. يا بعد روحي، يا كل أهلي وناسي، ربي يحفظج لي طول العمر. 💎🧿</p>
-                         
-                         <p>لا تظني يوماً أن حبي لكِ قد ينقص، بل هو كالورد، يزداد جمالاً وعطراً مع كل صباح جديد نعيشه سوياً. 🌷☁️</p>
-                      </div>
-
-                      <div className="text-center py-6 text-sm md:text-lg font-headline font-black text-[#8b0000] italic leading-loose">
-                        <p>يا مَن ملكتِ القلبَ والروحَ معاً</p>
-                        <p>أنتِ الهوى، وأنتِ الدواءُ والوطنُ</p>
-                        <p>سأبقى أحبكِ ما حييتُ وفاءً</p>
-                        <p>يا جنةَ الدنيا، يا أغلى مَن سكُنوا</p>
-                      </div>
-                    </div>
-
-                    <div className="h-0.5 w-48 bg-[#8b0000]/20 mx-auto my-8" />
-                    <div className="flex flex-col items-center gap-3">
-                      <p className="text-2xl font-headline text-[#8b0000] font-black animate-bounce">احبج للموت 💋</p>
-                      <div className="flex items-center gap-4">
-                        <span className="text-xl font-headline text-[#8b0000] font-black">نونو 💋</span>
-                        <Heart className="fill-[#8b0000] text-[#8b0000] w-8 h-8" />
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="paper-ornament-bottom" />
-                </div>
+            <div className="bg-accent/10 p-4 rounded-2xl border-r-4 border-accent space-y-4">
+              <p className="text-accent text-base">لتلوميني لان اني اتحارش واغازلج هواي اني صقطة وانتي تشكين شك 😂😂</p>
+              
+              <div className="text-center py-4 text-base md:text-lg font-headline font-black text-accent leading-loose">
+                <p>أغازلها وأسرف في هواها</p>
+                <p>كأن الله لم يخلق سواها</p>
+                <p>ولو عيني رأت وجها جميلاً</p>
+                <p>فإني دونما وعي أراها</p>
               </div>
             </div>
-          </Card>
 
-          {/* Music Player UI */}
-          <div className="mx-auto max-w-sm w-full">
-             <div className="bg-white/95 p-4 rounded-[2.5rem] shadow-2xl border-4 border-pink-400 flex items-center justify-between gap-4 animate-float backdrop-blur-xl">
-                <div className="flex items-center gap-3">
-                  <div className="w-14 h-14 rounded-full bg-pink-500 flex items-center justify-center text-white shadow-inner animate-pulse">
-                    <Music className="w-7 h-7" />
-                  </div>
-                  <div className="text-right">
-                    <p className="text-[10px] text-pink-600 font-bold uppercase tracking-widest">قلب على الورقه 🎵</p>
-                    <p className="text-sm font-black text-pink-700 truncate max-w-[130px]">لحن الحب الأبدي</p>
-                  </div>
-                </div>
-                <Button 
-                  variant="ghost" 
-                  size="icon" 
-                  className="rounded-full text-pink-600 hover:bg-pink-100 w-12 h-12"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setIsPlaying(!isPlaying);
-                  }}
-                >
-                  {isPlaying ? <Pause className="w-7 h-7" /> : <Play className="w-7 h-7" />}
-                </Button>
-             </div>
+            <p>أنتِ جمانتي الفريدة، اللؤلؤة التي تتلألأ في سمائي المظلمة. كل تفصيلة فيكِ هي معجزة بالنسبة لي، من لمعة عينيكِ إلى دفء يديكِ. يا بعد روحي، يا كل أهلي وناسي، ربي يحفظج لي طول العمر. 💎🧿</p>
+
+            <div className="text-center py-4 space-y-2">
+              <p className="text-xl font-headline text-accent font-black animate-bounce">احبج للموت 💋</p>
+              <div className="flex items-center justify-center gap-3">
+                <span className="text-lg font-headline text-accent font-black">نونو 💋</span>
+                <Heart className="fill-accent text-accent w-6 h-6" />
+              </div>
+            </div>
           </div>
 
-          {/* Music Integration - Starting at 3:06 (186s) */}
-          {accepted && (
-            <div className="hidden">
-              <iframe 
-                width="0" 
-                height="0" 
-                src={`https://www.youtube.com/embed/-q1qOfIKyRg?autoplay=1&start=186&controls=0&showinfo=0&rel=0&enablejsapi=1${!isPlaying ? '&mute=1' : ''}`} 
-                title="YouTube music" 
-                allow="autoplay; encrypted-media"
-              />
+          <div className="mt-8 flex flex-col items-center gap-4">
+            <div className="bg-white/80 p-3 rounded-full shadow-lg flex items-center gap-4 backdrop-blur-md border-2 border-pink-200">
+              <Music className="w-5 h-5 text-pink-500 animate-spin-slow" />
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                className="rounded-full text-pink-600"
+                onClick={() => setIsPlaying(!isPlaying)}
+              >
+                {isPlaying ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6" />}
+              </Button>
             </div>
-          )}
 
-          <div className="pt-10">
             <Button 
-              onClick={(e) => {
-                e.stopPropagation();
-                window.location.reload();
-              }}
+              onClick={() => window.location.reload()}
               variant="ghost"
-              className="text-accent hover:text-pink-600 transition-all font-body text-sm font-bold border-2 border-accent/40 rounded-full px-10 py-4 hover:bg-white/40"
+              className="text-accent text-xs font-bold border border-accent/20 rounded-full px-6 py-2 hover:bg-white/40"
             >
-              <RefreshCcw className="ml-2 w-5 h-5" /> نعيد القصة؟ 🎀
+              <RefreshCcw className="ml-2 w-4 h-4" /> نعيد القصة؟ 🎀
             </Button>
           </div>
-        </div>
+
+          {/* Music integration */}
+          <div className="hidden">
+            <iframe 
+              width="0" 
+              height="0" 
+              src={`https://www.youtube.com/embed/-q1qOfIKyRg?autoplay=1&start=186&enablejsapi=1${!isPlaying ? '&mute=1' : ''}`} 
+              allow="autoplay"
+            />
+          </div>
+        </Card>
       )}
 
-      {/* Valentine Decorations (Roses, Teddy Bears, Rings) */}
+      {/* Valentine Decorations */}
       <div className="fixed inset-0 pointer-events-none opacity-40 z-0">
-        <div className="absolute top-[8%] left-[8%] text-7xl animate-float">🌹</div>
-        <div className="absolute top-[12%] right-[12%] text-8xl animate-float delay-500">🧸</div>
-        <div className="absolute top-[45%] right-[6%] text-6xl animate-float delay-1000">💍</div>
-        <div className="absolute bottom-[22%] left-[12%] text-9xl animate-float delay-700">🧸</div>
-        <div className="absolute bottom-[12%] right-[12%] text-8xl animate-float delay-300">🌹</div>
-        <div className="absolute bottom-[45%] left-[5%] text-7xl animate-float delay-1500">💍</div>
-        <div className="absolute top-[55%] left-[18%] text-6xl animate-float delay-2000">🌹</div>
-        <div className="absolute top-[25%] left-[40%] text-5xl animate-float delay-1000">💍</div>
-        <div className="absolute bottom-[10%] left-[45%] text-6xl animate-float delay-500">🧸</div>
+        <div className="absolute top-[10%] left-[10%] text-6xl animate-float">🌹</div>
+        <div className="absolute top-[15%] right-[15%] text-7xl animate-float delay-500">🧸</div>
+        <div className="absolute bottom-[20%] left-[15%] text-8xl animate-float delay-700">💍</div>
+        <div className="absolute bottom-[15%] right-[10%] text-7xl animate-float delay-300">🌹</div>
       </div>
     </div>
   );
