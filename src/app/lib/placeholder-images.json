@@ -1,0 +1,17 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "romantic-flowers",
+      "description": "A beautiful bouquet of pink and purple flowers",
+      "imageUrl": "https://picsum.photos/seed/bloom1/800/600",
+      "imageHint": "pink flowers"
+    },
+    {
+      "id": "starry-night",
+      "description": "A romantic starry night sky with soft gradients",
+      "imageUrl": "https://picsum.photos/seed/bloom2/1920/1080",
+      "imageHint": "starry sky"
+    }
+  ]
+}
