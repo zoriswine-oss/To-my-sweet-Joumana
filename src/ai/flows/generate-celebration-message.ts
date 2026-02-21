@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview This file implements a Genkit flow to generate a personalized celebration message
@@ -12,8 +13,8 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const GenerateCelebrationMessageInputSchema = z.object({
-  proposerName: z.string().describe("The name of the person who proposed (e.g., 'جمانة')."),
-  proposeeName: z.string().describe("The name of the person who accepted the proposal (e.g., 'نونو')."),
+  proposerName: z.string().describe("The name of the person who proposed (e.g., 'نونو')."),
+  proposeeName: z.string().describe("The name of the person who accepted the proposal (e.g., 'جمانة')."),
 });
 export type GenerateCelebrationMessageInput = z.infer<typeof GenerateCelebrationMessageInputSchema>;
 
@@ -35,7 +36,7 @@ The proposer's name is '{{{proposerName}}}' and the proposee's name is '{{{propo
 Make the message magical, unique, and deeply romantic, focusing on their shared future and love.
 
 Example:
-"My dearest نونو, every moment with you is a dream come true. As we embark on this beautiful journey, I envision a lifetime of laughter, adventures, and endless love by your side. Forever yours, جمانة."
+"My dearest جمانة, every moment with you is a dream come true. As we embark on this beautiful journey, I envision a lifetime of laughter, adventures, and endless love by your side. Forever yours, نونو."
 
 Now, generate a message for {{{proposerName}}} and {{{proposeeName}}}:
 `,

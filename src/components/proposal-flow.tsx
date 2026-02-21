@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 
 const storySteps = [
   {
-    text: "Dear نونو,",
+    text: "Dear جمانة,",
     type: "greeting"
   },
   {
@@ -51,12 +51,12 @@ export function ProposalFlow() {
     setLoadingMsg(true);
     try {
       const result = await generateCelebrationMessage({
-        proposerName: "جمانة",
-        proposeeName: "نونو"
+        proposerName: "نونو",
+        proposeeName: "جمانة"
       });
       setAiMessage(result.message);
     } catch (error) {
-      setAiMessage("My dearest نونو, I look forward to our beautiful forever. You make me the happiest person alive.");
+      setAiMessage("My dearest جمانة, I look forward to our beautiful forever. You make me the happiest person alive.");
     } finally {
       setLoadingMsg(false);
     }
@@ -93,7 +93,7 @@ export function ProposalFlow() {
             ) : (
               <div className="animate-fade-in space-y-12">
                 <h2 className="text-4xl md:text-6xl font-headline text-accent font-bold leading-tight">
-                  نونو, will you marry me?
+                  جمانة, will you marry me?
                 </h2>
                 <div className="flex flex-col items-center gap-6">
                   <Button 
@@ -134,7 +134,7 @@ export function ProposalFlow() {
                 </p>
                 <div className="h-px w-24 bg-gold mx-auto my-6" />
                 <p className="text-xl font-headline text-accent uppercase tracking-widest">
-                  جمانة & نونو • Always
+                  نونو & جمانة • Always
                 </p>
               </div>
             )}

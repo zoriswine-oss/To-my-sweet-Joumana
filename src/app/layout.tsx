@@ -4,7 +4,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'Forever Bloom - A Romantic Proposal',
-  description: 'A magical interactive proposal from جمانة to نونو',
+  description: 'A magical interactive proposal from نونو to جمانة',
 };
 
 export default function RootLayout({
