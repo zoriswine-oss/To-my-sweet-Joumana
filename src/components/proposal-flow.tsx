@@ -10,23 +10,23 @@ import { cn } from '@/lib/utils';
 
 const storySteps = [
   {
-    text: "Dear جمانة,",
+    text: "عزيزتي جمانة،",
     type: "greeting"
   },
   {
-    text: "From the moment we first met, my world changed in ways I never thought possible.",
+    text: "منذ اللحظة الأولى التي التقينا فيها، تغير عالمي بطرق لم أكن أتخيلها أبدًا.",
     type: "story"
   },
   {
-    text: "Every laughter we shared, every challenge we faced, only made my love for you grow deeper.",
+    text: "كل ضحكة شاركناها، وكل تحدٍ واجهناه، لم يزد حبي لكِ إلا عمقاً.",
     type: "story"
   },
   {
-    text: "You are my best friend, my soulmate, and the one I want to wake up to every single day.",
+    text: "أنتِ صديقتي المفضلة، وتوأم روحي، والإنسانة التي أريد أن أستيقظ بجانبها كل يوم.",
     type: "story"
   },
   {
-    text: "I want to build a lifetime of memories with you, hand in hand, heart to heart.",
+    text: "أريد أن أبني عمراً من الذكريات معكِ، يداً بيد، وقلباً لقلب.",
     type: "story"
   }
 ];
@@ -56,20 +56,20 @@ export function ProposalFlow() {
       });
       setAiMessage(result.message);
     } catch (error) {
-      setAiMessage("My dearest جمانة, I look forward to our beautiful forever. You make me the happiest person alive.");
+      setAiMessage("عزيزتي جمانة، أتطلع إلى مستقبلنا الجميل معاً. أنتِ تجعلينني أسعد إنسان في الوجود.");
     } finally {
       setLoadingMsg(false);
     }
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-6 text-center">
+    <div className="flex flex-col items-center justify-center min-h-screen p-6 text-center" dir="rtl">
       {!accepted ? (
         <Card className="max-w-2xl w-full p-8 md:p-12 border-none bg-white/20 backdrop-blur-md shadow-[0_8px_32px_rgba(234,101,168,0.2)] rounded-[2rem] border-gold/30 border-2 overflow-hidden relative">
-          <div className="absolute top-4 right-4 text-gold/40 animate-pulse">
+          <div className="absolute top-4 left-4 text-gold/40 animate-pulse">
             <Stars size={32} />
           </div>
-          <div className="absolute bottom-4 left-4 text-gold/40 animate-pulse delay-700">
+          <div className="absolute bottom-4 right-4 text-gold/40 animate-pulse delay-700">
             <Heart size={32} />
           </div>
 
@@ -85,25 +85,25 @@ export function ProposalFlow() {
                 <Button 
                   onClick={nextStep}
                   variant="outline"
-                  className="rounded-full px-8 py-6 border-gold/50 text-accent hover:bg-gold/10 text-lg transition-all duration-300"
+                  className="rounded-full px-8 py-6 border-gold/50 text-accent hover:bg-gold/10 text-xl transition-all duration-300 font-body"
                 >
-                  Continue...
+                  متابعة...
                 </Button>
               </div>
             ) : (
               <div className="animate-fade-in space-y-12">
                 <h2 className="text-4xl md:text-6xl font-headline text-accent font-bold leading-tight">
-                  جمانة, will you marry me?
+                  جمانة، هل تقبلين الزواج بي؟
                 </h2>
                 <div className="flex flex-col items-center gap-6">
                   <Button 
                     onClick={handleAccept}
                     size="lg"
-                    className="bg-primary hover:bg-primary/90 text-white font-bold text-2xl py-8 px-16 rounded-full shadow-lg shadow-primary/40 animate-pulse-soft border-4 border-white/20"
+                    className="bg-primary hover:bg-primary/90 text-white font-bold text-3xl py-8 px-16 rounded-full shadow-lg shadow-primary/40 animate-pulse-soft border-4 border-white/20"
                   >
-                    YES! <Heart className="ml-2 fill-current" />
+                    نعم! <Heart className="mr-2 fill-current" />
                   </Button>
-                  <p className="text-accent/60 font-body italic">I love you more than words can say.</p>
+                  <p className="text-accent/60 font-body italic text-lg">أحبكِ أكثر مما تصفه الكلمات.</p>
                 </div>
               </div>
             )}
@@ -118,14 +118,14 @@ export function ProposalFlow() {
           </div>
           
           <h1 className="text-5xl md:text-8xl font-headline text-accent font-extrabold leading-tight drop-shadow-sm">
-            FOREVER BLOOM
+            إزهار الأبد
           </h1>
           
           <Card className="p-8 md:p-12 border-none bg-white/40 backdrop-blur-xl shadow-2xl rounded-[3rem] border-gold border-2">
             {loadingMsg ? (
               <div className="flex flex-col items-center gap-4 py-8">
                 <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin" />
-                <p className="font-body text-accent animate-pulse">Our future is blooming...</p>
+                <p className="font-body text-accent animate-pulse text-xl">مستقبلنا يزهر الآن...</p>
               </div>
             ) : (
               <div className="space-y-6 animate-fade-in">
@@ -134,7 +134,7 @@ export function ProposalFlow() {
                 </p>
                 <div className="h-px w-24 bg-gold mx-auto my-6" />
                 <p className="text-xl font-headline text-accent uppercase tracking-widest">
-                  نونو & جمانة • Always
+                  نونو وجمانة • دائماً
                 </p>
               </div>
             )}
@@ -143,9 +143,9 @@ export function ProposalFlow() {
           <Button 
             onClick={() => window.location.reload()}
             variant="ghost"
-            className="text-accent hover:text-primary transition-colors font-body"
+            className="text-accent hover:text-primary transition-colors font-body text-lg"
           >
-            Watch again
+            شاهد مرة أخرى
           </Button>
         </div>
       )}
