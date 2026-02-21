@@ -76,6 +76,7 @@ export function ProposalFlow() {
   const handleAccept = () => {
     setAccepted(true);
     setIsPlaying(true);
+    // Note: Audio will try to play after this user interaction
   };
 
   const toggleEnvelope = () => {
